@@ -1,0 +1,30 @@
+﻿@model Hospital.Models.Products
+@{
+    ViewData["Title"] = "حذف المنتج";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">تأكيد الحذف</h4>
+                </div>
+                <div class="card-body text-center">
+                    <p>هل أنت متأكد من حذف المنتج:</p>
+                    <h5 class="fw-bold">@Model.Name</h5>
+                    @if (!string.IsNullOrEmpty(Model.Path))
+                    {
+                        <img src="@Model.Path" class="img-thumbnail mb-3 mt-3" width="200" alt="@Model.Name" />
+                    }
+                    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+                        <div class="d-flex justify-content-center gap-3">
+                            <button type="submit" class="btn btn-danger">حذف</button>
+                            <a asp-action="Index" class="btn btn-secondary">إلغاء</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

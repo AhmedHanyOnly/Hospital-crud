@@ -1,0 +1,25 @@
+﻿@model Products
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create Product</h1>
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div>
+        <label>اسم المنتح</label>
+        <input type="text" name="name" placeholder="اكتب اسم المنتج" />
+        <span class="bg-danger text-dark" asp-validation-for="Name"></span>
+    </div>
+    <div>
+        <label>السعر</label>
+        <input type="number" name="price" placeholder="ادخل السعر" />
+        <span class="bg-danger text-dark" asp-validation-for="Price"></span>
+    </div>
+    <div>
+        <label>صورة المنتج</label>
+        <input type="file" name="file"  />
+        <span class="bg-danger text-dark" asp-validation-for="File"></span>
+    </div>
+    <hr/>
+    <button >حفظ</button>
+</form>

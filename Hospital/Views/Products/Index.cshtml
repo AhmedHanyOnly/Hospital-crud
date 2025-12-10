@@ -1,0 +1,57 @@
+﻿@model List<Products>
+
+@{
+    ViewData["Title"] = "قائمة المنتجات";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<table class="table-bordered table-striped table">
+    <thead>
+        <tr>
+            <th>الرقم</th>
+            <th>اسم المنتج</th>
+            <th>السعر</th>
+            <th>الصورة</th>
+
+            <th>إجراءات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            int index = 1;
+            foreach (var product in Model)
+            {
+                <tr>
+                    <td class="">@index</td>
+                    <td>@product.Name</td>
+                    <td>@product.Price</td>
+                    <td>@product.Path
+                    </td>
+
+                    <td><img src="@product.Path" alt="Alternate Text" class="img-thumbnail" width="200" /></td>
+
+                    <td>
+                        <a asp-action="Edit"  asp-route-id="@product.Id" class="btn btn-sm btn-primary">تعديل</a>
+                        <a asp-action="DeletePage"  asp-route-id="@product.Id" class="btn btn-sm btn-danger">حذف</a>
+                        <a asp-action="Details"  asp-route-id="@product.Id" class="btn btn-sm btn-info">عرض</a>
+                        
+                    </td>
+                   
+                </tr>
+                index++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="3" class="text-center">لا توجد منتجات</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Create" class="btn btn-success">إضافة منتج جديد</a>
+
+

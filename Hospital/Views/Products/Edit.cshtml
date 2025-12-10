@@ -1,0 +1,33 @@
+﻿@model Products
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create Product</h1>
+<form asp-action="Edit"
+      method="post"
+      enctype="multipart/form-data">
+    <div>
+        <label>اسم المنتح</label>
+        <input type="text" name="Name" placeholder="اكتب اسم المنتج" value="@Model.Name" />
+        <span class="bg-danger text-dark" asp-validation-for="Name" ></span>
+    </div>
+    <div>
+        <label>السعر</label>
+        <input type="number" name="Price" placeholder="ادخل السعر" value="@Model.Price" />
+        <span class="bg-danger text-dark" asp-validation-for="Price"></span>
+    </div>
+    <div>
+        <label>صورة المنتج</label>
+        <input type="file" name="file" />
+        <span class="bg-danger text-dark" asp-validation-for="File"></span>
+    </div>
+    @if (!String.IsNullOrEmpty(Model.Path))
+    
+        {
+            <img src="@Model.Path" class="img-thumbnail mb-3 mt-3" width="200" alt="@Model.Name" />
+        }
+    
+    <hr />
+    <button>حفظ</button>
+</form>
